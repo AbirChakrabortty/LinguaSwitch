@@ -2,6 +2,25 @@
 
 This is a research prototype for short code-switched messages. It uses two small Transformer encoder–decoders trained in this project, plus statistical word and spelling models. Both neural networks start with random parameter values. The fitting code never loads another checkpoint. The serving process loads only the project's own saved parameters, vocabulary files and lexicon. No online translation API, external embeddings, pretrained tokenizer or pretrained language model is required.
 
+## Deploy on Hugging Face Spaces
+
+The [Dockerfile](Dockerfile) is a standalone installer for a noncommercial research demo. It downloads the source and both trained models from [GitHub revision 264a84d](https://github.com/AbirChakrabortty/LinguaSwitch/tree/264a84d43d7acbd5e12fbf7691d023dc93fc376f), verifies the checksums, installs CPU-only PyTorch and runs the tests. No training data, API keys or GPU are needed.
+
+1. [Create a Space](https://huggingface.co/new-space) using **Docker**, the **Blank** template and **CPU Basic**. Choose the visibility appropriate for your demo.
+2. In the Space's **Files** tab, upload [Dockerfile](https://raw.githubusercontent.com/AbirChakrabortty/LinguaSwitch/main/Dockerfile) at the repository root. Keep the filename exactly `Dockerfile` with no extension. Keep the Space's generated README with `sdk: docker` and the default port of `7860`.
+3. Commit the file. When the Space is running, open **App**, select English and try `Tui chinbi nahh`. The expected result is “You won’t recognize them.” The app explains the implied object.
+
+The Dockerfile uses the pinned revision even when built locally. GitHub changes do not automatically update a Space. For a new release, verify the new revision's manifest, update the archive URL and the expected SHA-256 of that revision's `MANIFEST.sha256`, then upload the updated Dockerfile to rebuild.
+
+For a local Docker demo, run these commands from the repository root and open [localhost:7860](http://localhost:7860).
+
+```sh
+docker build -t linguaswitch .
+docker run --rm -p 127.0.0.1:7860:7860 linguaswitch
+```
+
+The demo has no built-in authentication or rate limiting. Use sample text and avoid sending sensitive information to a public Space.
+
 ## Run the trained website
 
 Use Python 3.12 on Linux or another machine with a supported PyTorch build. From the extracted linguaswitch directory, run the following commands.
