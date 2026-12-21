@@ -108,11 +108,6 @@ The COMI-LINGUA README lists CC BY 4.0 while its LICENSE.txt specifies CC BY-SA 
 
 This repository contains the project source, the project-trained checkpoints, evaluation reports and a small reproducible data-preparation kit. It does not redistribute the downloaded source datasets. Dataset terms remain applicable to any files created by running the kit. No separate open-source license has been selected for the project source yet. Please obtain the authors' agreement before reusing the source or model weights outside this research project.
 
-## Serve the website on Vercel
-
-Import this GitHub repository in Vercel using its root directory. Set the environment variable `HF_SPACE_URL` to the running Space's public app origin (the HTTPS address ending in `.hf.space`). Deploy after setting the variable, and redeploy if the Space address changes. The build publishes the files in `public/` and routes translation requests to the Space, where the project's trained weights run. To check both services together, open the Vercel site and translate `Tui chinbi nahh` into English.
-
-
 ## Deploy on Render
 
 The live service is deployed from the `main` branch as a Docker web service using this repository's root `Dockerfile`. Render builds and deploys new commits automatically.
