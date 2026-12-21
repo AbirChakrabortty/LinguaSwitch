@@ -1,0 +1,22 @@
+{
+  "chat_checkpoint": 6,
+  "news_checkpoint": 4,
+  "synthetic_validation_sources": 300,
+  "matches_per_language": {
+    "English": 300,
+    "Hindi": 300,
+    "Bengali": 300
+  },
+  "news_test_sample": 100,
+  "seed": 47,
+  "raw_lowercase_news_scores": {
+    "BLEU": {
+      "score": 5.724,
+      "signature": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0"
+    },
+    "chrF2": {
+      "score": 27.964,
+      "signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0"
+    }
+  }
+}

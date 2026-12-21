@@ -1,0 +1,44 @@
+{
+  "triples_train": 40352,
+  "triples_test": 1000,
+  "directions": {
+    "English to Bengali": {
+      "entries": 585,
+      "word_types_per_sentence_total": 9612,
+      "hints": 660,
+      "found_in_reference": 402
+    },
+    "Bengali to English": {
+      "entries": 585,
+      "word_types_per_sentence_total": 8577,
+      "hints": 509,
+      "found_in_reference": 402
+    },
+    "English to Hindi": {
+      "entries": 1031,
+      "word_types_per_sentence_total": 9612,
+      "hints": 1343,
+      "found_in_reference": 939
+    },
+    "Hindi to English": {
+      "entries": 1031,
+      "word_types_per_sentence_total": 11187,
+      "hints": 1236,
+      "found_in_reference": 939
+    },
+    "Bengali to Hindi": {
+      "entries": 461,
+      "word_types_per_sentence_total": 8577,
+      "hints": 316,
+      "found_in_reference": 236
+    },
+    "Hindi to Bengali": {
+      "entries": 461,
+      "word_types_per_sentence_total": 11187,
+      "hints": 384,
+      "found_in_reference": 236
+    }
+  },
+  "roman_train": 32203,
+  "spellings": 3956
+}

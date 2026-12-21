@@ -1,0 +1,4 @@
+-r requirements.txt
+numpy>=1.26
+sacrebleu==2.6.0
+duckdb==2.0.1

@@ -1,0 +1,36 @@
+{
+  "task": "news",
+  "train": 24020,
+  "validation": 497,
+  "config": [
+    3200,
+    1536,
+    96,
+    2
+  ],
+  "seed": 47,
+  "parameters": 904704,
+  "epochs": [
+    {
+      "epoch": 1,
+      "train_loss": 5.65361,
+      "val_loss": 4.52489
+    },
+    {
+      "epoch": 2,
+      "train_loss": 4.25309,
+      "val_loss": 3.91048
+    },
+    {
+      "epoch": 3,
+      "train_loss": 3.82536,
+      "val_loss": 3.61548
+    },
+    {
+      "epoch": 4,
+      "train_loss": 3.5808,
+      "val_loss": 3.42733
+    }
+  ],
+  "best_epoch": 4
+}

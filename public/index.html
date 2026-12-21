@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en" translate="no">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LinguaSwitch · Mixed-language translator</title>
+<link rel="stylesheet" href="/style.css">
+<script defer src="/icons.js"></script><script defer src="/app.js"></script>
+</head><body>
+<header><div class="bar"><a class="brand" href="#translate"><svg width="40" height="40" viewBox="0 0 44 44" fill="none" aria-hidden="true"><path fill="#846aff" d="M19 14H36Q42 14 42 20V31Q42 36 36 36H35V42L26 36H19Q13 36 13 30V20Q13 14 19 14"/><path fill="#563aec" stroke="white" stroke-width="2" d="M8 2H25Q32 2 32 9V21Q32 27 25 27H16L6 34V27Q1 26 1 21V9Q1 2 8 2Z"/><path stroke="white" stroke-width="2.6" stroke-linecap="round" d="M10 11H23M10 17H18"/></svg>LinguaSwitch</a>
+<nav><a href="#translate"><i data-lucide="languages"></i>Translate</a><a href="#history"><i data-lucide="history"></i>History</a><a href="#saved"><i data-lucide="bookmark"></i>Saved</a></nav>
+<button id="about"><i data-lucide="circle-help"></i>How it works</button></div></header>
+<main>
+<div id="translator">
+<section class="hero">
+<svg viewBox="0 0 1060 190" aria-hidden="true" class="art">
+<g fill="none" stroke="#c9bff6" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="5 6"><path d="M-35 95 C45 164 136 35 61 64 C12 84 114 186 191 97"/><path d="M863 98 C920 183 1040 67 996 65 C955 63 1030 165 1099 91"/></g>
+<g transform="translate(101 37) rotate(-10 41 32)"><path fill="#e4dfff" stroke="#cbbdff" stroke-width="1.3" d="M0 17Q0 0 17 0H61Q78 0 78 17V42Q78 59 61 59H56L58 74L39 59H17Q0 59 0 42Z"/><text x="39" y="42" text-anchor="middle" fill="#6d4dec" font-size="34" font-weight="bold">अ</text></g>
+<g transform="translate(886 45) rotate(11 38 30)"><path fill="#ffe1d2" stroke="#ffc6ac" stroke-width="1.3" d="M0 17Q0 0 17 0H57Q74 0 74 17V39Q74 56 57 56H34L14 70L17 56Q0 56 0 39Z"/><text x="37" y="40" text-anchor="middle" fill="#de684c" font-size="31" font-weight="800">A</text></g>
+<path fill="#ffae82" d="M68 29q1 11 12 12q-11 1-12 12q-1-11-12-12q11-1 12-12"/><path fill="#927aff" d="M985 25q1 13 13 13q-12 1-13 13q-1-12-13-13q12-1 13-13M200 112q0 8 8 8q-8 1-8 8q-1-7-8-8q7 0 8-8"/>
+</svg>
+<h1>Translate <span>mixed languages</span></h1>
+<p>Mix Bengali, English and Hindi in one short message.</p>
+</section>
+<section class="workspace">
+<div class="panel source"><div class="row"><strong><i data-lucide="scan-text"></i>Auto-detect</strong><button class="icon" id="clear" aria-label="Clear input" hidden><i data-lucide="x"></i></button></div>
+<textarea id="src" maxlength="500" aria-label="Mixed-language text" placeholder="Try “Ami ajke office jabo na” or paste a message…" spellcheck="false"></textarea>
+<div class="tags" id="tags"></div>
+<div class="row tools"><button id="paste"><i data-lucide="clipboard"></i>Paste</button><small id="count">0 / 500</small></div>
+</div>
+<div class="mid"><i data-lucide="arrow-right"></i></div>
+<div class="panel target"><div class="row"><label class="lang"><i data-lucide="globe"></i><select id="lang" aria-label="Translate into"><option>English</option><option>Hindi</option><option>Bengali</option></select><i data-lucide="chevron-down"></i></label>
+<button class="icon" id="save" aria-label="Save translation" disabled><i data-lucide="bookmark"></i></button></div>
+<div id="out" role="status" dir="auto"></div><div id="notice"></div>
+<div class="row tools"><span id="engine"></span><button id="copy" disabled><i data-lucide="copy"></i>Copy</button></div>
+</div>
+<div class="bottom"><button id="modelInfo"><i data-lucide="cpu"></i>Trained from scratch</button><button class="primary" id="go"><i data-lucide="sparkles"></i>Translate</button></div>
+</section>
+<div class="sampletitle"><h2>Try an example</h2><button id="shuffle"><i data-lucide="shuffle"></i>Shuffle</button></div>
+<div id="examples"></div>
+</div>
+<section id="library" hidden><div class="row"><h1 id="heading"></h1><button id="removeAll">Clear history</button></div><div id="items"></div></section>
+</main>
+<dialog id="info"><div class="row"><h2>How LinguaSwitch works</h2><button class="icon" aria-label="Close" id="close"><i data-lucide="x"></i></button></div>
+<p>Start with a short message and choose the language you want. Labels below the input estimate languages from spelling and script. A label can be wrong, especially for names.</p>
+<h3>Two models trained from scratch</h3>
+<p>Both Transformer networks started with random weights. They run on this workspace computer. No external translation service receives your message.</p>
+<div class="stats"><div><strong>268,687</strong>Conversation parameters</div><div><strong>904,704</strong>Hindi–English parameters</div></div>
+<h3>Conversation</h3>
+<p>Choose Bengali, English or Hindi. The conversation model learned from 49,248 generated examples, including repeats, about greetings, travel, school and everyday requests. You can write Bengali and Hindi in their own scripts or in Latin letters. Informal Bengali like “Tui chinbi nahh” is supported for a small set of verbs. Some Hindi replies use masculine forms.</p>
+<h3>When the meaning is unclear</h3>
+<p>Repeated letters can be shortened when they match a known word. For incomplete messages, word hints show possible meanings without guessing a full sentence. These use a glossary, a Hindi–English dictionary and word patterns learned from <a href="https://aclanthology.org/2022.tacl-1.9/" target="_blank" rel="noreferrer">Samanantar</a> and <a href="https://huggingface.co/datasets/aplycaebous/BanglaTLit" target="_blank" rel="noreferrer">BanglaTLit</a>. Names and ambiguous words can be misread.</p>
+<h3>Hindi–English</h3>
+<p>A second network learned from 24,020 mixed Hindi–English examples, mostly news. It produces experimental English drafts for text in Devanagari. If the model is uncertain, you may see partial word hints or the original input. Isolated terms can use a small project glossary. Check all translations before using them.</p>
+<p>Training data uses the first annotator’s English references from <a href="https://aclanthology.org/2025.findings-emnlp.422/" target="_blank" rel="noreferrer">COMI-LINGUA, Sheth et al. (2025) ↗</a>. Its authors describe machine-assisted reference creation and human review.</p>
+<p>History keeps 50 results in this browser. Saved translations stay until you remove them.</p>
+</dialog><div id="toast" role="status"></div>
+</body></html>

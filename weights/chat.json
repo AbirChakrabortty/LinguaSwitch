@@ -1,0 +1,46 @@
+{
+  "task": "chat",
+  "train": 49248,
+  "validation": 900,
+  "config": [
+    527,
+    527,
+    64,
+    2
+  ],
+  "seed": 47,
+  "parameters": 268687,
+  "epochs": [
+    {
+      "epoch": 1,
+      "train_loss": 1.1638,
+      "val_loss": 0.00349
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.0336,
+      "val_loss": 0.0003
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.01131,
+      "val_loss": 7e-05
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.00582,
+      "val_loss": 3e-05
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.00375,
+      "val_loss": 2e-05
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.00252,
+      "val_loss": 1e-05
+    }
+  ],
+  "best_epoch": 6
+}
