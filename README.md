@@ -111,3 +111,14 @@ This repository contains the project source, the project-trained checkpoints, ev
 ## Serve the website on Vercel
 
 Import this GitHub repository in Vercel using its root directory. Set the environment variable `HF_SPACE_URL` to the running Space's public app origin (the HTTPS address ending in `.hf.space`). Deploy after setting the variable, and redeploy if the Space address changes. The build publishes the files in `public/` and routes translation requests to the Space, where the project's trained weights run. To check both services together, open the Vercel site and translate `Tui chinbi nahh` into English.
+
+
+## Deploy on Render
+
+The live service is deployed from the `main` branch as a Docker web service using this repository's root `Dockerfile`. Render builds and deploys new commits automatically.
+
+- App: [https://linguaswitch.onrender.com](https://linguaswitch.onrender.com)
+- Render dashboard: [linguaswitch service](https://dashboard.render.com/web/srv-dckl942vcj2c73bobaqg)
+- Plan: Free, Singapore region
+
+The first request after the service has been idle may take longer while the free instance starts. The model is served by this Render app. No Hugging Face Space is required for this deployment.
