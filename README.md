@@ -106,7 +106,14 @@ The COMI-LINGUA README lists CC BY 4.0 while its LICENSE.txt specifies CC BY-SA 
 
 ## Repository contents and licensing
 
-This repository contains the project source, the project-trained checkpoints, evaluation reports and a small reproducible data-preparation kit. It does not redistribute the downloaded source datasets. Dataset terms remain applicable to any files created by running the kit. No separate open-source license has been selected for the project source yet. Please obtain the authors' agreement before reusing the source or model weights outside this research project.
+This repository contains original project code, trained checkpoints, evaluation reports and a data-preparation kit. It does not redistribute the downloaded source datasets.
+
+- **Original project source code and documentation:** [MIT License](LICENSE), limited to the original project-owned portions of the files expressly listed in LICENSE. Third-party code, dependencies and incorporated materials retain their own terms. The MIT license permits commercial use of the covered original code, not necessarily the complete application with its bundled artifacts.
+- **Training datasets:** The source corpora are not licensed by this project. Samanantar is listed as CC BY-NC 4.0; maintain its attribution and noncommercial restrictions. BanglaTLit lists MIT terms; retain applicable notices. COMI-LINGUA lists conflicting CC BY 4.0 and CC BY-SA 4.0 notices, as explained above; resolve that discrepancy before redistributing adapted material.
+- **Trained checkpoints, tokenizers, vocabulary files, derived dictionaries, lexicon.json, evaluation artifacts and LinguaSwitch-DataKit.zip:** Excluded from the MIT grant pending a separate rights and licensing review. Do not assume that the MIT code license permits redistribution or commercial use of these artifacts. The existing research-use cautions remain in effect.
+- **Third-party font and icons:** See [licenses/](licenses/) for the existing Manrope and Lucide notices. The bundled font and icon assets are excluded from this project's MIT grant.
+
+A public repository is not by itself a blanket grant to reuse all included material.
 
 ## Deploy on Render
 
